@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+python3 -B -m unittest discover -s tests -t . -v
+python3 -B -m ldap_url_check samples/clean.txt > /dev/null
+python3 -B -m ldap_url_check.cli samples/clean.txt > /dev/null
+status=0
+python3 -B -m ldap_url_check samples/bad.txt > /dev/null || status=$?
+test "$status" -eq 1
+status=0
+python3 -B -m ldap_url_check --bogus > /dev/null 2>&1 || status=$?
+test "$status" -eq 2
+test -z "$(find . \( -name __pycache__ -o -name '*.pyc' \) -print)"
+echo "check: OK"

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ldap-url-check"
+version = "0.1.0"
+description = "Offline check of one LDAP URL: fields, defaults, and percent-decoding."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+dependencies = []
+keywords = ["ldap", "url", "directory", "percent-encoding", "cli", "validator"]
+
+[project.scripts]
+ldap-url-check = "ldap_url_check.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/ldap-url-check"
+Issues = "https://github.com/bde-labs/ldap-url-check/issues"
+
+[tool.setuptools]
+packages = ["ldap_url_check"]
